@@ -322,7 +322,12 @@ app.get(
 const PORT = parseInt(process.env.PORT || "3000", 10);
 
 async function main() {
-  await runMigrations(db);
+  try {
+    await runMigrations(db);
+  } catch {
+    console.error("[DB] schema not applied, refusing to listen");
+    process.exit(1);
+  }
 
   const server = serve(
     {
