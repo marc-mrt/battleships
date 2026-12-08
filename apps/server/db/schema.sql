@@ -1,3 +1,5 @@
+-- Applied by apps/server/src/database/migrate.ts on every server start inside one
+-- advisory-locked transaction. New columns must be written as re-runnable statements.
 CREATE TABLE IF NOT EXISTS players
 (
     id         UUID PRIMARY KEY DEFAULT gen_random_uuid(),

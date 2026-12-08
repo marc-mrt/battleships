@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch --env-file=.env src/index.ts",
-    "db:migrate": "psql $DATABASE_URL -f ./db/schema.sql",
+    "db:migrate": "tsx src/database/migrate.ts",
     "check": "biome check --fix",
     "typecheck": "tsc --noEmit"
   },
