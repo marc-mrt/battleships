@@ -1,0 +1,28 @@
+name: build-server (draft release preview)
+
+# TEMPORARY, ONE-SHOT workflow: it does not push or publish anything. It runs the
+# release build against a draft release and prints the resulting image digest, so
+# the committed digest in the VPS config can be set before the real release goes
+# out. Delete this file after the release steps are done.
+on:
+  workflow_dispatch:
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build (no push)
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./apps/server/Dockerfile
+          push: false
+          platforms: linux/amd64
+
+      - run: echo "SERVER_DIGEST=${{ steps.build.outputs.digest }}" >> "$GITHUB_STEP_SUMMARY"
+      - run: echo "SERVER_DIGEST=${{ steps.build.outputs.digest }}"
