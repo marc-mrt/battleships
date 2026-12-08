@@ -13,9 +13,9 @@ jobs:
     name: Run static checks
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@9bbca1e9dc2902adb87e8780fe5c98796985a62d # v6.1.1
         with:
           version: 12.26.0
 
@@ -25,7 +25,7 @@ jobs:
           test "$(pnpm --version)" = "$pin" || { echo "CI pnpm $(pnpm --version) != engines.pnpm $pin"; exit 1; }
           grep -q "pnpm@$pin" apps/client/Dockerfile apps/server/Dockerfile || { echo "Dockerfile pnpm pin differs from $pin"; exit 1; }
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: package.json
           cache: pnpm
