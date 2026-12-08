@@ -2,13 +2,8 @@ name: Build server docker image
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-     - 'master'
-    paths:
-      - 'packages/**'
-      - 'apps/server/**'
-      - 'pnpm-lock.yaml'
+  release:
+    types: [published]
 
 jobs:
   build-and-push-dockerfile-image:
@@ -24,11 +19,21 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+      - name: Docker metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: marcmrt/battleships-server
+          tags: |
+            type=ref,event=tag
+            type=raw,value=latest
+
       - name: Build and push Docker image
         uses: docker/build-push-action@v6
         with:
           context: .
           file: ./apps/server/Dockerfile
           push: true
-          tags: marcmrt/battleships-server:latest
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
           platforms: linux/amd64
