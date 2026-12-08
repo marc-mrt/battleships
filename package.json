@@ -7,6 +7,6 @@
   "description": "A 2-player battleship game for the web.",
   "engines": {
     "node": "^24.11.0",
-    "pnpm": "^10.22.0"
+    "pnpm": "12.26.0"
   }
 }
