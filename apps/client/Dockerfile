@@ -1,5 +1,8 @@
 FROM node:24.11.0-alpine AS base
 RUN corepack enable pnpm
+# node:24-alpine's bundled corepack resolves a pnpm whose layout changed (12.x), so the
+# build installs the workspace's version explicitly.
+RUN corepack prepare pnpm@10.22.0 --activate
 
 FROM base AS deps
 WORKDIR /app
