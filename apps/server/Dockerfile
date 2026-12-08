@@ -1,5 +1,6 @@
 FROM node:24.11.0-alpine AS base
-RUN corepack enable pnpm
+# pnpm 11+ moved its entrypoint to bin/pnpm.mjs; corepack <0.37 hardcodes bin/pnpm.cjs, the exact v0.1.0 failure.
+RUN npm i -g corepack@0.37.0 && corepack enable pnpm && corepack prepare pnpm@12.26.0 --activate
 
 FROM base AS deps
 WORKDIR /app

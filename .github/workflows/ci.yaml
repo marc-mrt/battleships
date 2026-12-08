@@ -14,7 +14,13 @@ jobs:
 
       - uses: pnpm/action-setup@v4
         with:
-          version: 10.22.0
+          version: 12.26.0
+
+      - name: Verify pinned pnpm matches Dockerfiles
+        run: |
+          pin="$(node -p "require('./package.json').engines.pnpm")"
+          test "$(pnpm --version)" = "$pin" || { echo "CI pnpm $(pnpm --version) != engines.pnpm $pin"; exit 1; }
+          grep -q "pnpm@$pin" apps/client/Dockerfile apps/server/Dockerfile || { echo "Dockerfile pnpm pin differs from $pin"; exit 1; }
 
       - uses: actions/setup-node@v6
         with:
