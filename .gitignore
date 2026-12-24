@@ -142,3 +142,4 @@ vite.config.ts.timestamp-*
 
 # Build artifacts for deployment
 images/
+.direnv/
