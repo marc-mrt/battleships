@@ -1,10 +1,5 @@
 export type CellState =
-  | "empty"
-  | "boat"
-  | "hit"
-  | "miss"
-  | "sunk"
-  | "targetable";
+  "empty" | "boat" | "hit" | "miss" | "sunk" | "targetable";
 
 export interface Position {
   x: number;
