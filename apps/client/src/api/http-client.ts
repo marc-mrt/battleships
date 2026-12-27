@@ -1,8 +1,7 @@
 import * as R from "ramda";
 
 export type Result<T, E> =
-  | { success: true; value: T }
-  | { success: false; error: E };
+  { success: true; value: T } | { success: false; error: E };
 
 type HttpMethod = "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
 
