@@ -18,7 +18,7 @@
     "ramda": "catalog:",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tailwind-variants": "^4.1.0",
+    "tailwind-variants": "^4.2.1",
     "tailwindcss": "^4.3.5",
     "zod": "catalog:"
   },
@@ -26,10 +26,10 @@
     "@biomejs/biome": "catalog:",
     "@types/node": "catalog:",
     "@types/ramda": "catalog:",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react-swc": "^4.3.3",
     "typescript": "catalog:",
-    "vite": "^8.4.2"
+    "vite": "^8.4.6"
   }
 }
